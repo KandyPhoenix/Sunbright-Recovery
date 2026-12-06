@@ -238,6 +238,19 @@ const homeFaqs = [
     .ev-mini-body p{font-size:13.5px;color:var(--soft);line-height:1.5;margin-bottom:8px}
     .ev-mini-link{font-size:13px;font-weight:700;color:var(--gold)}
     .ev-mini-link:hover{text-decoration:underline}
+    /* Featured news item: license fees (added 2026-12-06; drop the ev-feature class once the fees are paid) */
+    .ev-mini-item.ev-feature{background:var(--gold-bg);border:1.5px solid var(--gold-lt);border-left:6px solid var(--gold);padding:22px 22px 22px 20px;box-shadow:0 8px 26px rgba(200,144,10,.16)}
+    .ev-mini-item.ev-feature:hover{box-shadow:0 10px 30px rgba(200,144,10,.24)}
+    .ev-feature-eyebrow{display:block;font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+    .ev-feature .ev-mini-body strong{font-family:'Lora',serif;font-size:19px;line-height:1.25;margin-bottom:6px}
+    .ev-feature .ev-mini-body p{color:var(--mid);font-size:14px;line-height:1.6;margin-bottom:14px}
+    .ev-feature-row{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap}
+    .ev-feature-amt{display:flex;flex-direction:column;justify-content:center;background:var(--navy);border-radius:10px;padding:8px 16px}
+    .ev-feature-amt span{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lt)}
+    .ev-feature-amt b{font-family:'Lora',serif;font-size:24px;font-weight:700;color:#fff;line-height:1.15}
+    .ev-feature-btn{display:inline-flex;align-items:center;justify-content:center;flex:1 1 200px;text-align:center;background:var(--navy);color:#fff;border-radius:10px;padding:12px 14px;font-size:13px;font-weight:700;transition:all .2s}
+    .ev-feature-btn:hover{background:var(--navy-dk);transform:translateY(-2px);box-shadow:0 8px 20px rgba(26,46,90,.25)}
+    @media(max-width:520px){.ev-mini-item.ev-feature{flex-direction:column;gap:12px}.ev-feature .ev-mini-date{flex-direction:row;align-items:baseline;gap:7px;min-height:0!important;padding:6px 14px}.ev-feature .ev-mini-date .ev-mini-mon{font-size:11px}.ev-feature .ev-mini-date .ev-mini-day{font-size:18px}.ev-feature-amt{flex:1 1 100%}}
     .about-mini-quote{border-left:4px solid var(--gold);padding:12px 0 12px 28px;margin-top:4px}
     .amq-mark{display:none}
     .about-mini-quote blockquote{font-family:'Lora',Georgia,serif;font-size:clamp(18px,1.8vw,21px);font-style:italic;color:var(--navy);line-height:1.75;margin-bottom:14px}
@@ -544,12 +557,16 @@ const homeFaqs = [
           <a href="/events" class="ev-mini-all">See all <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" width="12" height="12"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
         </div>
         <div class="ev-mini-list">
-          <div class="ev-mini-item">
-            <div class="ev-mini-date" style="justify-content:center;min-height:56px"><span class="ev-mini-day">NEW</span></div>
+          <div class="ev-mini-item ev-feature">
+            <div class="ev-mini-date" style="justify-content:center;min-height:56px"><span class="ev-mini-mon">Dec</span><span class="ev-mini-day">3</span></div>
             <div class="ev-mini-body">
-              <strong>Our License Has Been Approved</strong>
-              <p>Our license has been approved and is almost finalized. A few more steps and we will be opening our doors. This follows our 501(c)(3) nonprofit approval earlier this year.</p>
-              <a href="/images/irs-501c3-determination-letter.png" target="_blank" rel="noopener" class="ev-mini-link">View our nonprofit approval letter →</a>
+              <span class="ev-feature-eyebrow">Licensing Update</span>
+              <strong>DHCS On-Site Inspection Completed</strong>
+              <p>On December 3, 2026, Sunbright Recovery Center successfully completed its on-site inspection with the California Department of Health Care Services (DHCS). The remaining fees required to obtain our state license total $10,304. Contributions toward this cost are gratefully accepted.</p>
+              <div class="ev-feature-row">
+                <div class="ev-feature-amt"><span>Remaining fees</span><b>$10,304</b></div>
+                <a href="/get-involved#license-fees" class="ev-feature-btn">Contribute toward licensing fees →</a>
+              </div>
             </div>
           </div>
           <div class="ev-mini-item">
