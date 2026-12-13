@@ -73,6 +73,22 @@ import SiteSchema from '../components/SiteSchema.astro';
     .sec-h2{font-size:clamp(26px,3vw,36px);color:var(--navy);letter-spacing:-.02em;margin-bottom:12px}
     .sec-sub{font-size:15px;color:var(--mid);line-height:1.75;max-width:560px;margin-bottom:36px}
 
+    /* URGENT NEED: license fees (added 2026-12-06; remove once the fees are paid) */
+    .need-card{display:flex;gap:32px;align-items:center;background:var(--gold-bg);border:1.5px solid var(--gold-lt);border-left:6px solid var(--gold);border-radius:20px;padding:32px 36px;margin-bottom:28px;scroll-margin-top:96px}
+    .need-amt{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--navy);border-radius:16px;padding:22px 26px;flex-shrink:0;min-width:190px}
+    .need-amt-label{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-lt)}
+    .need-amt-num{font-family:'Lora',serif;font-size:clamp(32px,4vw,42px);font-weight:700;color:#fff;line-height:1.15}
+    .need-amt-for{font-size:12.5px;color:rgba(255,255,255,.7)}
+    .need-eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px}
+    .need-body h3{font-family:'Lora',serif;font-size:clamp(20px,2.4vw,27px);color:var(--navy);margin-bottom:8px;line-height:1.25}
+    .need-body p{font-size:15px;color:var(--mid);line-height:1.7;margin-bottom:18px;max-width:620px}
+    .need-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+    .need-btn{display:inline-flex;align-items:center;background:var(--navy);color:#fff;padding:13px 28px;border-radius:9px;font-size:14.5px;font-weight:700;transition:all .2s}
+    .need-btn:hover{background:var(--navy-dk);transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,46,90,.25)}
+    .need-alt{font-size:13.5px;font-weight:700;color:var(--navy);text-decoration:underline}
+    #ways-to-give{scroll-margin-top:96px}
+    @media(max-width:720px){.need-card{flex-direction:column;align-items:stretch;padding:24px 22px;gap:20px}.need-amt{min-width:0}}
+
     /* PAYMENT METHODS */
     .donate-now{background:var(--navy);border-radius:20px;padding:44px 40px;margin-bottom:48px;position:relative;overflow:hidden}
     .donate-now::before{content:'';position:absolute;top:-40px;right:-40px;width:300px;height:300px;background:radial-gradient(ellipse,rgba(200,144,10,.12),transparent 65%);pointer-events:none}
@@ -255,7 +271,24 @@ import SiteSchema from '../components/SiteSchema.astro';
     <h2 class="sec-h2">Ways to Give</h2>
     <p class="sec-sub">Use any method below. All donations are processed securely and every dollar goes directly toward equipping the center and opening our doors.</p>
 
-    <div class="donate-now">
+    <div class="need-card" id="license-fees">
+      <div class="need-amt">
+        <span class="need-amt-label">Remaining fees</span>
+        <span class="need-amt-num">$10,304</span>
+        <span class="need-amt-for">to obtain our state license</span>
+      </div>
+      <div class="need-body">
+        <span class="need-eyebrow">Licensing Update</span>
+        <h3>Remaining State License Fees</h3>
+        <p>On December 3, 2026, Sunbright Recovery Center successfully completed its on-site inspection with the California Department of Health Care Services (DHCS). The remaining fees required to obtain our state license total $10,304. Contributions of any amount toward this cost are gratefully accepted.</p>
+        <div class="need-actions">
+          <a href="https://square.link/u/nmGvq3xp" target="_blank" rel="noopener" class="need-btn">Donate by Card</a>
+          <a href="#ways-to-give" class="need-alt">Venmo, Cash App or check ↓</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="donate-now" id="ways-to-give">
       <div class="dn-head">
         <h3>Every Contribution Makes a Difference</h3>
         <p>Choose what works for you. Every dollar goes directly toward opening Sunbright's doors and changing lives in our community.</p>
