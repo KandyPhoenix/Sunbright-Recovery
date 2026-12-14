@@ -969,7 +969,7 @@ const homeFaqs = [
 
 <script is:inline>
   (function(){
-    var sel = '.about-mini, .why, .offer, .donations .don-intro, .donations .donate-now, .donations .don-grid, .ways-banner, .donations .don-partners, .donations .fac-strip, .faq-sec .faq-grid, .final';
+    var sel = '.why, .offer, .donations .don-intro, .donations .donate-now, .donations .don-grid, .ways-banner, .donations .don-partners, .donations .fac-strip, .faq-sec .faq-grid, .final';
     var targets = Array.prototype.slice.call(document.querySelectorAll(sel));
     if(!targets.length || !('IntersectionObserver' in window)) return;
     var io = new IntersectionObserver(function(entries){
