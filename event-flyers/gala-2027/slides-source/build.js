@@ -43,7 +43,7 @@ s.addNotes('Title slide. Leave this up as guests arrive (doors open 4:00 PM).');
 // 2 Schedule
 s = pres.addSlide({ masterName:'DARK', sectionTitle:'Welcome' });
 s.addText('Welcome — tonight\'s schedule', { placeholder:'title' });
-const sched=[['4:00 PM','Doors Open & Social Hour'],['5:00 PM','Opening Introduction & Welcome, followed by Dinner Buffet'],['6:30 PM','Live Raffle & Sponsor Recognition'],['8:00 PM','Evening Concludes']];
+const sched=[['4:00 PM','Doors Open & Social Hour'],['5:00 PM','Opening Introduction & Welcome, followed by Dinner Buffet'],['6:30 PM','Sponsor Recognition'],['8:00 PM','Evening Concludes']];
 sched.forEach(([t,d],i)=>{ const x=0.6+i*2.25;
   s.addShape(pres.shapes.ROUNDED_RECTANGLE,{ x, y:1.6, w:2.0, h:2.9, rectRadius:0.12, fill:{ color:WINE }, line:{ color:GOLD, width:1 }, shadow:shadow(), objectName:'sched-card-'+i });
   s.addShape(pres.shapes.OVAL,{ x:x+0.7, y:1.85, w:0.6, h:0.6, fill:{ color:GOLD }, line:{ type:'none' } });
@@ -169,10 +169,10 @@ const half=Math.ceil(biz.length/2);
 [biz.slice(0,half),biz.slice(half)].forEach((col,j)=> s.addText(col.map((n,k)=>({ text:n, options:{ breakLine:k<col.length-1 } })),{ x:5.3+j*2.05, y:1.65, w:2.0, h:3.3, fontSize:11, color:INK, margin:0, valign:'top', paraSpaceAfter:2, isTextBox:true }));
 s.addNotes('From the supporter wall on sunbrightrecovery.org/get-involved. Add anyone new before the gala.');
 
-// 12 Raffle divider
+// 12 Sponsor recognition divider
 s = pres.addSlide({ masterName:'COVER', sectionTitle:'Thank You' });
 heart(s,4.5,0.9,1.0,GOLD);
-s.addText('Live Raffle & Sponsor Recognition', { x:0.5, y:2.0, w:9, h:0.9, fontFace:'Cambria', fontSize:38, bold:true, color:WHITE, align:'center', isTextBox:true });
+s.addText('Sponsor Recognition', { x:0.5, y:2.0, w:9, h:0.9, fontFace:'Cambria', fontSize:38, bold:true, color:WHITE, align:'center', isTextBox:true });
 s.addText('6:30 PM', { x:0.5, y:2.9, w:9, h:0.5, fontSize:20, color:GOLD, bold:true, align:'center', isTextBox:true });
 s.addText('Thank you to every sponsor who made tonight possible', { x:1, y:3.6, w:8, h:0.5, fontSize:16, color:WHITE, align:'center', isTextBox:true });
 
