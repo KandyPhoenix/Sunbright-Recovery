@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+@page{size:8.5in 11in;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:8.5in;height:11in;overflow:hidden}
+body{font-family:'Lato',sans-serif;color:#1b1b1b;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root{--wine:#7a1426;--wine-dk:#4a0c18;--gold:#d9b25f;--gold-lt:#f3dc9a;--pink:#fbeef0}
+.page{position:absolute;inset:.22in;border:2.5px solid var(--wine);border-radius:14px;padding:.17in .2in;display:flex;flex-direction:column;gap:.062in;background:linear-gradient(#fff,#fdf6f7)}
+.hdr{background:radial-gradient(ellipse at 50% 30%,#9a1f33 0%,#6d1222 55%,#3f0a14 100%);border:2px solid var(--gold);border-radius:12px;text-align:center;color:#fff;padding:.08in .2in .1in}
+.hearts{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:2px}
+.hearts .ln{height:1.5px;width:1.6in;background:linear-gradient(90deg,transparent,var(--gold))}
+.hearts .ln.r{background:linear-gradient(270deg,transparent,var(--gold))}
+.hearts .st{color:var(--gold-lt);font-size:12px}
+.h{display:inline-block;width:22px;height:22px}
+.h.big{width:32px;height:32px}
+.presents{font-weight:900;letter-spacing:.14em;font-size:12.5px;color:#f4e9e9}
+.title{font-family:'Great Vibes',cursive;font-size:48px;line-height:1.15;margin:4px 0 6px;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.35)}
+.pill{display:inline-block;background:#120406;border:1.5px solid var(--gold);border-radius:30px;padding:4px 18px;font-weight:900;font-size:12.5px}
+.box{border:2px solid var(--wine);border-radius:10px;background:#fff;box-shadow:0 1px 3px rgba(122,20,38,.25)}
+.fund{text-align:center;padding:.07in .15in}
+.fund b{color:var(--wine-dk);font-size:13.5px;font-weight:900}
+.fund p{font-size:12px;margin-top:3px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.12in}
+.cardh{background:linear-gradient(#8a1a2d,#5e0f1d);color:#fff;font-weight:900;letter-spacing:.06em;font-size:13px;text-align:center;padding:5px;border-radius:7px 7px 0 0}
+.gh{color:var(--gold-lt)}
+.cardb{padding:.06in .14in .07in;font-size:12.3px;line-height:1.42;font-weight:700}
+.cardb .red{color:var(--wine)}
+.band{border-radius:9px;color:#fff;text-align:center;font-weight:900;letter-spacing:.05em;font-size:13.5px;padding:6px;border:1.5px solid var(--gold)}
+.band.a{background:linear-gradient(90deg,#5e0f1d,#8a1a2d,#5e0f1d)}
+.band.b{background:linear-gradient(90deg,#1c0509,#3d0a13,#1c0509)}
+.tier{padding:.045in .14in .05in;position:relative}
+.tier .nm{font-weight:900;font-size:14.5px;color:var(--wine-dk);display:flex;align-items:center;gap:7px}
+.tier .pr{position:absolute;right:.12in;top:.06in;background:var(--wine);color:#fff;font-weight:900;font-size:13px;padding:2px 11px;border-radius:20px;border:1.5px solid var(--gold)}
+.tier p{font-size:11px;font-weight:700;line-height:1.35;margin-top:2px;padding-right:.05in}
+.tier.first p{padding-right:.9in}
+.foot{display:grid;grid-template-columns:2.15fr 1fr 1fr;gap:.12in}
+.contact{background:linear-gradient(#6d1222,#3f0a14);border:2px solid var(--gold);border-radius:10px;color:#fff;padding:.08in .16in;font-size:12.3px;line-height:1.5;font-weight:700}
+.contact .t{color:var(--gold-lt);font-weight:900;font-size:14.5px;letter-spacing:.03em;margin-bottom:2px}
+.qr{text-align:center;padding:.07in .05in .06in;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.qr img{width:.95in;height:.95in;image-rendering:pixelated}
+.qr span{margin-top:5px;background:var(--wine);color:#fff;font-weight:900;font-size:11.5px;padding:2px 12px;border-radius:12px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8455f"/><stop offset="1" stop-color="#9c1027"/></linearGradient>
+<linearGradient id="hp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9e0"/><stop offset="1" stop-color="#f08aa0"/></linearGradient>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+</defs></svg>
+<div class="page">
+  <div class="hdr">
+    <div class="hearts"><span class="ln"></span><span class="st">✦</span>
+      <svg class="h" fill="url(#hp)" stroke="#d9b25f" stroke-width="1"><use href="#heart"/></svg>
+      <svg class="h" fill="url(#hg)" stroke="#d9b25f" stroke-width="1"><use href="#heart"/></svg>
+      <svg class="h big" fill="url(#hg)" stroke="#f3dc9a" stroke-width="1.2"><use href="#heart"/></svg>
+      <svg class="h" fill="url(#hg)" stroke="#d9b25f" stroke-width="1"><use href="#heart"/></svg>
+      <svg class="h" fill="url(#hp)" stroke="#d9b25f" stroke-width="1"><use href="#heart"/></svg>
+      <span class="st">✦</span><span class="ln r"></span></div>
+    <div class="presents">SUNBRIGHT RECOVERY CENTER PROUDLY PRESENTS</div>
+    <div class="title">"Heart of Recovery Gala"</div>
+    <div class="pill">An Evening of Love, Hope, Healing &amp; Community Support</div>
+  </div>
+
+  <div class="box fund"><b><span style="color:#b0182f">♥</span> Fundraiser for Sunbright Recovery Center — 501(c)(3) Nonprofit Residential Substance Use Rehab Facility in Tehama County <span style="color:#b0182f">♥</span></b>
+    <p>Join our community to help save lives, restore hope, and reunite families across Tehama County!</p></div>
+
+  <div class="two">
+    <div class="box"><div class="cardh"><span class="gh">♥</span> EVENT DATE &amp; VENUE <span class="gh">♥</span></div>
+      <div class="cardb"><span class="red">Saturday, February 20, 2027</span><br>Time: 4:00 PM – 8:00 PM<br>Location: Rolling Hills Casino — Main Event Room<br>Address: 2655 Everett Freeman Way, Corning, CA 96021</div></div>
+    <div class="box"><div class="cardh"><span class="gh">♥</span> EVENING SCHEDULE <span class="gh">♥</span></div>
+      <div class="cardb"><span class="red">4:00 PM:</span> Doors Open &amp; Social Hour<br><span class="red">5:00 PM:</span> Opening Introduction &amp; Welcome, followed by Dinner Buffet<br><span class="red">6:30 PM:</span> Live Raffle &amp; Sponsor Recognition<br><span class="red">8:00 PM:</span> Evening Concludes</div></div>
+  </div>
+
+  <div class="band a"><span class="gh">♥</span> PRE-SALE TICKETS REQUIRED — CLAIM YOUR TABLE WHILE AVAILABLE! <span class="gh">♥</span></div>
+  <div class="band b"><span class="gh">♥</span> SPONSORSHIP TABLES &amp; PRE-SALE TICKET PACKAGES <span class="gh">♥</span></div>
+
+  <div class="box tier first"><div class="nm"><span style="color:#b0182f">♥</span> Miracle Heart Sponsor</div><span class="pr">$10,000</span>
+    <p>3 VIP front-row tables (seats up to 10 guests per table), first dismissal to the dinner buffet, Plaque of Appreciation, 10 raffle tickets per guest, social media recognition, and special acknowledgment at the gala and future SRC events.</p></div>
+  <div class="box tier first"><div class="nm"><span style="color:#b0182f">♥</span> Presenting Heart Sponsor</div><span class="pr">$5,000</span>
+    <p>2 VIP front-row tables (seats up to 10 guests per table), first dismissal to the dinner buffet, social media recognition, and special acknowledgment at the gala and future SRC events.</p></div>
+  <div class="box tier first"><div class="nm"><span style="color:#b0182f">♥</span> Champion of the Heart Sponsor</div><span class="pr">$2,500</span>
+    <p>1 VIP table in a prime stage-side location (seats up to 8 guests), priority table dismissal for dinner, and special acknowledgment at the gala and future SRC events.</p></div>
+  <div class="box tier"><div class="nm"><span style="color:#b0182f">♥</span> Heartbeat Partner Table</div><span class="pr">$1,250</span>
+    <p>1 reserved dinner table (seats up to 10 guests) and special event acknowledgment.</p></div>
+  <div class="box tier"><div class="nm"><span style="color:#b0182f">♥</span> Friend of Recovery Table</div><span class="pr">$1,000</span>
+    <p>1 reserved dinner table (seats up to 10 guests).</p></div>
+  <div class="box tier"><div class="nm"><span style="color:#b0182f">♥</span> Individual Pre-Sale Ticket</div><span class="pr">$100 / Person</span>
+    <p>Includes full gala admission, catered dinner buffet, and evening raffle &amp; program access.</p></div>
+
+  <div class="foot">
+    <div class="contact"><div class="t">♥ TICKET INQUIRIES &amp; TABLE RESERVATIONS</div>
+      Contact: Faith O'Dell, Program Manager<br>Phone: (530) 727-2211<br>Email: faith@sunbrightrecovery.org<br>Scan a QR code to purchase pre-sale tickets or sponsorships!</div>
+    <div class="box qr"><img src="qr-square.png"><span>Square QR</span></div>
+    <div class="box qr"><img src="qr-venmo.png"><span>Venmo</span></div>
+  </div>
+</div>
+</body></html>
