@@ -5,14 +5,14 @@ const IMG = 'C:/Users/kandy/GitHub/Sunbright-Recovery/public/images/';
 const QR = 'C:/Users/kandy/GitHub/Sunbright-Recovery/event-flyers/gala-2027/';
 const OUT = process.argv[2];
 
-const THEME = { name: 'Heart of Recovery', headFontFace: 'Cambria', bodyFontFace: 'Calibri',
+const THEME = { name: 'Heart For Recovery', headFontFace: 'Cambria', bodyFontFace: 'Calibri',
   colors: { dk1:'2A1A1E', lt1:'FFFFFF', dk2:'4A0C18', lt2:'F7EEF0',
     accent1:'7A1426', accent2:'D9B25F', accent3:'1A2E5A', accent4:'B0182F', accent5:'8C6A2E', accent6:'6B7A8D',
     hlink:'7A1426', folHlink:'4A0C18' } };
 const pres = new pptxgen();
 pres.layout = 'LAYOUT_16x9';
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
-pres.title = 'Heart of Recovery Gala'; pres.author = 'Sunbright Recovery Center';
+pres.title = 'Heart For Recovery Gala'; pres.author = 'Sunbright Recovery Center';
 const C = pres.SchemeColor;
 const WINE=C.accent1, GOLD=C.accent2, DARK=C.text2, INK=C.text1, TINT=C.background2, WHITE=C.background1, MUTED=C.accent6;
 
@@ -21,7 +21,7 @@ pres.defineSlideMaster({ title:'DARK', background:{ color: DARK },
   objects:[ { placeholder:{ options:{ name:'title', type:'title', x:0.6, y:0.45, w:8.8, h:0.8, fontFace:THEME.headFontFace, fontSize:34, bold:true, color:WHITE, valign:'middle' }, text:'' } } ] });
 pres.defineSlideMaster({ title:'LIGHT', background:{ color: WHITE },
   objects:[ { placeholder:{ options:{ name:'title', type:'title', x:0.6, y:0.35, w:8.8, h:0.75, fontFace:THEME.headFontFace, fontSize:32, bold:true, color:WINE, valign:'middle' }, text:'' } },
-    { text:{ text:'Heart of Recovery Gala  ·  Sunbright Recovery Center', options:{ x:0.6, y:5.22, w:6, h:0.25, fontSize:10, color:MUTED, margin:0 } } } ],
+    { text:{ text:'Heart For Recovery Gala  ·  Sunbright Recovery Center', options:{ x:0.6, y:5.22, w:6, h:0.25, fontSize:10, color:MUTED, margin:0 } } } ],
   slideNumber:{ x:9.0, y:5.22, w:0.4, h:0.25, fontSize:10, color:MUTED, align:'right' } });
 pres.defineSlideMaster({ title:'COVER', background:{ color: DARK }, objects:[] });
 
@@ -34,7 +34,7 @@ pres.addSection({ title:'Welcome' });
 let s = pres.addSlide({ masterName:'COVER', sectionTitle:'Welcome' });
 s.addImage({ path:'logo-white.png', x:3.9, y:0.35, w:2.2, h:1.47, objectName:'logo' });
 s.addText('Sunbright Recovery Center proudly presents', { x:1, y:1.95, w:8, h:0.35, fontSize:14, color:GOLD, bold:true, align:'center', charSpacing:2, isTextBox:true });
-s.addText('Heart of Recovery Gala', { x:0.5, y:2.3, w:9, h:1.0, fontFace:'Cambria', fontSize:50, italic:true, bold:true, color:WHITE, align:'center', isTextBox:true });
+s.addText('Heart For Recovery Gala', { x:0.5, y:2.3, w:9, h:1.0, fontFace:'Cambria', fontSize:50, italic:true, bold:true, color:WHITE, align:'center', isTextBox:true });
 s.addText('An Evening of Love, Hope, Healing & Community Support', { x:1, y:3.3, w:8, h:0.45, fontSize:18, color:WHITE, align:'center', isTextBox:true });
 s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x:2.3, y:4.1, w:5.4, h:0.7, rectRadius:0.35, fill:{ color:WINE }, line:{ color:GOLD, width:1.5 } });
 s.addText('Saturday, February 20, 2027  ·  Rolling Hills Casino, Corning', { x:2.3, y:4.1, w:5.4, h:0.7, fontSize:15, bold:true, color:WHITE, align:'center', valign:'middle', isTextBox:true });
@@ -43,7 +43,7 @@ s.addNotes('Title slide. Leave this up as guests arrive (doors open 4:00 PM).');
 // 2 Schedule
 s = pres.addSlide({ masterName:'DARK', sectionTitle:'Welcome' });
 s.addText('Welcome — tonight\'s schedule', { placeholder:'title' });
-const sched=[['4:00 PM','Doors Open & Social Hour'],['5:00 PM','Opening Introduction & Welcome, followed by Dinner Buffet'],['6:30 PM','Sponsor Recognition'],['8:00 PM','Evening Concludes']];
+const sched=[['4:00 PM','Doors Open & Social Hour'],['5:00 PM','Opening Introduction & Welcome, followed by Dinner Buffet'],['6:30 PM','Live Opportunity Drawing & Sponsor Recognition'],['8:00 PM','Evening Concludes']];
 sched.forEach(([t,d],i)=>{ const x=0.6+i*2.25;
   s.addShape(pres.shapes.ROUNDED_RECTANGLE,{ x, y:1.6, w:2.0, h:2.9, rectRadius:0.12, fill:{ color:WINE }, line:{ color:GOLD, width:1 }, shadow:shadow(), objectName:'sched-card-'+i });
   s.addShape(pres.shapes.OVAL,{ x:x+0.7, y:1.85, w:0.6, h:0.6, fill:{ color:GOLD }, line:{ type:'none' } });
@@ -144,10 +144,11 @@ pres.addSection({ title:'Thank You' });
 s = pres.addSlide({ masterName:'DARK', sectionTitle:'Thank You' });
 s.addText('Thank you to our gala sponsors', { placeholder:'title' });
 const tiers=[['Miracle Heart Sponsor','$10,000'],['Presenting Heart Sponsor','$5,000'],['Champion of the Heart Sponsor','$2,500'],['Heartbeat Partner Table','$1,250'],['Friend of Recovery Table','$1,000']];
+const SPONSORS={'Heartbeat Partner Table':'Shasta View Care Center'};
 tiers.forEach(([t,p],i)=>{ const y=1.4+i*0.72;
   s.addShape(pres.shapes.ROUNDED_RECTANGLE,{ x:0.6, y, w:8.8, h:0.6, rectRadius:0.1, fill:{ color:WINE }, line:{ type:'none' }, objectName:'tier-'+i });
   s.addText([{ text:'♥  ', options:{ color:GOLD } },{ text:t, options:{ color:WHITE, bold:true } }],{ x:0.8, y, w:3.4, h:0.6, fontSize:15, valign:'middle', margin:0, isTextBox:true });
-  s.addText('[Sponsor names / logos]',{ x:4.3, y, w:5.0, h:0.6, fontSize:14, color:GOLD, italic:true, valign:'middle', margin:0, isTextBox:true });
+  const named=SPONSORS[t]; s.addText(named||'[Sponsor names / logos]',{ x:4.3, y, w:5.0, h:0.6, fontSize:named?16:14, bold:!!named, color:GOLD, italic:!named, valign:'middle', margin:0, isTextBox:true });
 });
 s.addNotes('TO FILL IN: add each sponsor under their level as they sign on (Faith has the list). Logos can replace the text. Use this slide during the 6:30 PM sponsor recognition.');
 
@@ -172,7 +173,7 @@ s.addNotes('From the supporter wall on sunbrightrecovery.org/get-involved. Add a
 // 12 Sponsor recognition divider
 s = pres.addSlide({ masterName:'COVER', sectionTitle:'Thank You' });
 heart(s,4.5,0.9,1.0,GOLD);
-s.addText('Sponsor Recognition', { x:0.5, y:2.0, w:9, h:0.9, fontFace:'Cambria', fontSize:38, bold:true, color:WHITE, align:'center', isTextBox:true });
+s.addText('Live Opportunity Drawing & Sponsor Recognition', { x:0.5, y:1.7, w:9, h:1.3, valign:'middle', fontFace:'Cambria', fontSize:30, bold:true, color:WHITE, align:'center', isTextBox:true });
 s.addText('6:30 PM', { x:0.5, y:2.9, w:9, h:0.5, fontSize:20, color:GOLD, bold:true, align:'center', isTextBox:true });
 s.addText('Thank you to every sponsor who made tonight possible', { x:1, y:3.6, w:8, h:0.5, fontSize:16, color:WHITE, align:'center', isTextBox:true });
 
