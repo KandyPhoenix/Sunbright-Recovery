@@ -241,6 +241,14 @@ const homeFaqs = [
     /* Featured news item: license fees (added 2026-12-06; drop the ev-feature class once the fees are paid) */
     .ev-mini-item.ev-feature{background:var(--gold-bg);border:1.5px solid var(--gold-lt);border-left:6px solid var(--gold);padding:22px 22px 22px 20px;box-shadow:none}
     .ev-mini-item.ev-feature:hover{box-shadow:0 4px 16px rgba(26,46,90,.1)}
+    /* Featured gala card (added 2026-12-14) */
+    .ev-mini-item.ev-gala{background:#fff;border:1.5px solid #c9d3ea;border-left:6px solid var(--navy);padding:22px 22px 22px 20px}
+    .ev-mini-item.ev-gala:hover{box-shadow:0 4px 16px rgba(26,46,90,.1)}
+    .ev-gala .ev-feature-eyebrow{color:var(--navy-mid)}
+    .ev-gala .ev-mini-date{background:var(--gold)}
+    .ev-gala .ev-mini-date .ev-mini-mon{color:#fff}
+    .ev-gala .ev-mini-body strong{font-family:'Lora',serif;font-size:19px;line-height:1.25;margin-bottom:6px}
+    .ev-gala .ev-mini-body p{color:var(--mid);font-size:14px;line-height:1.6;margin-bottom:14px}
     .ev-feature-eyebrow{display:block;font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
     .ev-feature .ev-mini-body strong{font-family:'Lora',serif;font-size:19px;line-height:1.25;margin-bottom:6px}
     .ev-feature .ev-mini-body p{color:var(--mid);font-size:14px;line-height:1.6;margin-bottom:14px}
@@ -248,9 +256,11 @@ const homeFaqs = [
     .ev-feature-amt{display:flex;flex-direction:column;justify-content:center;background:var(--navy);border-radius:10px;padding:8px 16px}
     .ev-feature-amt span{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lt)}
     .ev-feature-amt b{font-family:'Lora',serif;font-size:24px;font-weight:700;color:#fff;line-height:1.15}
-    .ev-feature-btn{display:inline-flex;align-items:center;justify-content:center;flex:1 1 200px;text-align:center;background:var(--navy);color:#fff;border-radius:10px;padding:12px 14px;font-size:13px;font-weight:700;transition:all .2s}
+    .ev-feature-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 1 auto;text-align:center;background:var(--navy);color:#fff;border-radius:10px;padding:12px 22px;font-size:14px;font-weight:700;letter-spacing:.01em;border:2px solid var(--navy);transition:all .2s}
+    .ev-feature-btn svg{transition:transform .2s}
+    .ev-feature-btn:hover svg{transform:translateX(3px)}
     .ev-feature-btn:hover{background:var(--navy-dk);transform:translateY(-2px);box-shadow:0 8px 20px rgba(26,46,90,.25)}
-    @media(max-width:520px){.ev-mini-item.ev-feature{flex-direction:column;gap:12px}.ev-feature .ev-mini-date{flex-direction:row;align-items:baseline;gap:7px;min-height:0!important;padding:6px 14px}.ev-feature .ev-mini-date .ev-mini-mon{font-size:11px}.ev-feature .ev-mini-date .ev-mini-day{font-size:18px}.ev-feature-amt{flex:1 1 100%}}
+    @media(max-width:520px){.ev-mini-item.ev-feature,.ev-mini-item.ev-gala{flex-direction:column;gap:12px}.ev-gala .ev-mini-date{flex-direction:row;align-items:baseline;gap:7px;min-height:0!important;padding:6px 14px}.ev-gala .ev-mini-date .ev-mini-mon{font-size:11px}.ev-gala .ev-mini-date .ev-mini-day{font-size:18px}.ev-feature-btn{flex:1 1 100%}.ev-feature .ev-mini-date{flex-direction:row;align-items:baseline;gap:7px;min-height:0!important;padding:6px 14px}.ev-feature .ev-mini-date .ev-mini-mon{font-size:11px}.ev-feature .ev-mini-date .ev-mini-day{font-size:18px}.ev-feature-amt{flex:1 1 100%}}
     .about-mini-quote{border-left:4px solid var(--gold);padding:12px 0 12px 28px;margin-top:4px}
     .amq-mark{display:none}
     .about-mini-quote blockquote{font-family:'Lora',Georgia,serif;font-size:clamp(18px,1.8vw,21px);font-style:italic;color:var(--navy);line-height:1.75;margin-bottom:14px}
@@ -562,19 +572,20 @@ const homeFaqs = [
             <div class="ev-mini-body">
               <span class="ev-feature-eyebrow">Licensing Update</span>
               <strong>DHCS On-Site Inspection Completed</strong>
-              <p>On December 3, 2026, Sunbright Recovery Center successfully completed its on-site inspection with the California Department of Health Care Services (DHCS). The remaining fees required to obtain our state license total $10,304. Contributions toward this cost are gratefully accepted.</p>
+              <p>On December 3, 2026, Sunbright successfully completed its on-site inspection with the California Department of Health Care Services (DHCS). Contributions toward our remaining licensing fees are greatly appreciated.</p>
               <div class="ev-feature-row">
                 <div class="ev-feature-amt"><span>Remaining fees</span><b>$10,304</b></div>
-                <a href="/get-involved/#license-fees" class="ev-feature-btn">Contribute toward licensing fees →</a>
+                <a href="/get-involved/#license-fees" class="ev-feature-btn">Contribute to fees <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
               </div>
             </div>
           </div>
-          <div class="ev-mini-item">
+          <div class="ev-mini-item ev-gala">
             <div class="ev-mini-date" style="justify-content:center;min-height:56px"><span class="ev-mini-mon">Feb</span><span class="ev-mini-day">20</span></div>
             <div class="ev-mini-body">
-              <strong>Heart of Recovery Gala</strong>
-              <p>Saturday, February 20, 2027 · 4:00 – 8:00 PM · Rolling Hills Casino, Corning · Pre-sale tickets required</p>
-              <a href="/events/#gala" class="ev-mini-link">Tickets &amp; sponsorships →</a>
+              <span class="ev-feature-eyebrow">&hearts; Upcoming Fundraiser</span>
+              <strong>Heart For Recovery Gala</strong>
+              <p>Saturday, February 20, 2027 · 4:00 – 8:00 PM · Rolling Hills Casino, Corning · Pre-sale tickets required by Feb 1</p>
+              <div class="ev-feature-row"><a href="/events/#gala" class="ev-feature-btn">Tickets &amp; sponsorships <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a></div>
             </div>
           </div>
         </div>
@@ -969,7 +980,7 @@ const homeFaqs = [
 
 <script is:inline>
   (function(){
-    var sel = '.about-mini, .why, .offer, .donations .don-intro, .donations .donate-now, .donations .don-grid, .ways-banner, .donations .don-partners, .donations .fac-strip, .faq-sec .faq-grid, .final';
+    var sel = '.why, .offer, .donations .don-intro, .donations .donate-now, .donations .don-grid, .ways-banner, .donations .don-partners, .donations .fac-strip, .faq-sec .faq-grid, .final';
     var targets = Array.prototype.slice.call(document.querySelectorAll(sel));
     if(!targets.length || !('IntersectionObserver' in window)) return;
     var io = new IntersectionObserver(function(entries){
