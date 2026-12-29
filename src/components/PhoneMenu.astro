@@ -1,0 +1,49 @@
+---
+// Phone/tablet menu for the live pages. Place it inside .nav-in, after the Donate button.
+// Needs id="site-menu" on the page's .nav-links. Pass onWhite when the bar is always white.
+const { onWhite = false } = Astro.props;
+---
+<button type="button" id="menu-btn" class:list={{ 'on-white': onWhite }} aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+
+<style is:global>
+  #menu-btn{display:none}
+  @media(max-width:1080px){
+    .nav-in.nav-in.nav-in.nav-in{height:84px;overflow:visible;position:relative}
+    .nav-in.nav-in.nav-in.nav-in img{height:82px}
+    .nav-in.nav-in.nav-in.nav-in .nav-cta{margin-left:auto;white-space:nowrap}
+    #menu-btn{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:46px;height:46px;margin-left:12px;border-radius:8px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer}
+    #menu-btn.on-white,nav.nav-scrolled #menu-btn{border-color:#d9d2c3;color:#1a2e5a}
+    #site-menu{display:none;position:absolute;top:84px;left:16px;right:16px;margin:0;flex-direction:column;align-items:stretch;background:#fff;border:1px solid #d9d2c3;border-radius:14px;padding:10px;box-shadow:0 14px 40px rgba(16,29,58,.25);max-height:calc(100vh - 100px);overflow-y:auto}
+    nav.open #site-menu{display:flex}
+    #site-menu a{color:#1a2e5a;padding:13px 16px;font-size:15.5px}
+    #site-menu a:hover,#site-menu a.active{color:#946800;background:#edf1fa}
+  }
+  @media(max-width:520px){
+    .nav-in.nav-in.nav-in.nav-in{padding:0 18px}
+    .nav-in.nav-in.nav-in.nav-in .nav-cta{padding:11px 14px}
+  }
+  @media(max-width:360px){
+    .nav-in.nav-in.nav-in.nav-in{padding:0 12px}
+    .nav-in.nav-in.nav-in.nav-in img{height:60px}
+    .nav-in.nav-in.nav-in.nav-in>a:first-child{flex:0 0 106px;width:106px;min-width:0}
+    .nav-in.nav-in.nav-in.nav-in .nav-cta{padding:11px 10px;font-size:13px}
+    .nav-in.nav-in.nav-in.nav-in .nav-cta svg{display:none}
+    #menu-btn{margin-left:8px}
+  }
+</style>
+
+<script>
+  const nav = document.querySelector('nav');
+  const btn = document.getElementById('menu-btn');
+  if (nav && btn) {
+    const setOpen = (open) => { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); btn.focus(); }
+    });
+    document.addEventListener('click', (e) => {
+      const t = e.target as Element;
+      if (!nav.contains(t) || t.closest('#site-menu a')) setOpen(false);
+    });
+  }
+</script>
